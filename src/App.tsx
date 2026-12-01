@@ -1,7 +1,7 @@
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { MagicalCursor } from './components/MagicalCursor';
+import { useEffect } from 'react';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -10,11 +10,21 @@ import Journey from './pages/Journey';
 import Certifications from './pages/Certifications';
 import './index.css';
 
+function ScrollToPage() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
 function App() {
   return (
     <Router>
-      <div className="w-full min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors">
-        <MagicalCursor enabled={true} />
+      <div className="site-shell">
+        <ScrollToPage />
         <Navbar />
         <main>
           <Routes>

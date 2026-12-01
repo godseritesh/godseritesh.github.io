@@ -1,3 +1,5 @@
+import { resumePdfUrl } from '../data/resumeLoader';
+
 export const sendEmail = async (data: {
   name: string;
   email: string;
@@ -27,7 +29,7 @@ export const sendEmail = async (data: {
 
 export const downloadResume = () => {
   const link = document.createElement('a');
-  link.href = '/resume.pdf';
+  link.href = resumePdfUrl;
   link.download = 'Ritesh_Godse_Resume.pdf';
   document.body.appendChild(link);
   link.click();
