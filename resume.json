@@ -1,96 +1,132 @@
 {
   "personal": {
     "name": "Ritesh Godse",
-    "role": "Software Developer & AI Enthusiast",
+    "role": "Backend engineer",
     "phone": "+91 8983100889",
     "email": "work.riteshgodse@gmail.com",
-    "location": "Pune, Maharashtra, India",
-    "short_bio": "Software Developer focused on high-performance FinTech systems and applied AI. Skilled in distributed systems, Kafka pipelines, cloud IaC, and LLM integrations."
+    "location": "Bangalore, India",
+    "short_bio": "I build high-throughput fintech systems, event-driven platforms, and AI agents."
   },
   "education": [
     {
       "institution": "Vishwakarma Institute of Information Technology",
       "location": "Pune, Maharashtra, India",
-      "degree": "B. Tech. Artificial Intelligence & Data Science Engineering",
-      "dates": "August 2021 – May 2025",
+      "degree": "B.Tech in Artificial Intelligence and Data Science Engineering",
+      "dates": "2021–2025",
       "cgpa": "8.98"
     }
   ],
   "work_experience": [
     {
-      "title": "Graduate Trainee Engineer",
-      "company": "PayU Payments",
-      "location": "Pune, Maharashtra, India",
-      "dates": "June 2025 - Present",
+      "company": "Jupiter Money",
+      "title": "Software Development Engineer I",
+      "dates": "Jan 2026 – Present",
       "highlights": [
-        "Designed and implemented a service for generating the Daily Settlement Table, improving settlement accuracy by 35% and reducing redundancy in storage by 40%.",
-        "Built an MCP-based communication service to interface with external BBPS systems, processing over 40,000 transactions per hour using Kafka and MongoDB.",
-        "Developed an LLM-powered chatbot with RESTful integrations, reducing customer query resolution time by 25% and automating 40% of support tickets.",
-        "Engineered a Recurring report scheduler for triggered system reports, integrated into CI/CD workflows using Jenkins and deployed on AWS, cutting manual intervention by 60%."
+        "Owned the async delivery gateway and statement ingestion pipeline for card linking and statement-based insights. Eliminated duplicate writes in retry tests and enforced paisa-level reconciliation with idempotent turns, per-thread leases, and outbox relays in Kotlin and jOOQ.",
+        "Co-built a WhatsApp AI finance assistant for spending, tax, and investing. Reached 95%+ routing accuracy across 521 evaluation cases using bounded task routing, typed memory, and deterministic numerical checks.",
+        "Helped a customer segmentation platform serve 37M+ requests per day across 5M+ users at sub-50 ms p95 serving latency by optimizing Kafka consumers and Elasticsearch indexing.",
+        "Improved push, SMS, email, and WhatsApp notification reliability with health-check circuit breakers and routing based on vendor success rates."
       ]
     },
     {
-      "title": "Software Developer (Contract)",
-      "company": "JPMorgan Chase & Co.",
-      "location": "Remote, India",
-      "dates": "January 2025 - June 2025",
+      "company": "PayU Payments",
+      "title": "Graduate Trainee, Backend Engineering",
+      "dates": "Jun 2025 – Dec 2025",
       "highlights": [
-        "Architected and developed a Java pipeline to migrate legacy datasets from Hadoop to Azure Delta Lake, achieving 2× faster throughput and establishing a POC framework later adopted for production scaling.",
-        "Provisioned and deployed cloud infrastructure across DEV, PAT, and PROD environments using Terraform for Infrastructure as Code (IaC), reducing environment setup time by 65%.",
-        "Designed and integrated contract-based APIs with PactFlow, enabling seamless backward compatibility validation and reducing integration defects by 30%."
+        "Built a daily payment settlement workflow that automated manual reconciliation checks and reduced storage redundancy by 40%.",
+        "Built a Kafka-driven BBPS orchestration service sustaining 40,000+ transactions per hour, with idempotent retries and dead-letter queues for external integrations.",
+        "Built a retrieval-augmented support pipeline that automated 40% of L1 queries and cut resolution time by 25%."
       ]
     }
   ],
   "projects": [
     {
-      "name": "Map My Ganapati",
-      "type": "Live",
-      "live_url": "https://mapmyganpati.vercel.app/",
-      "summary": "City-scale festival navigation web app enabling devotees to explore and find 150+ Ganpati pandals with precise locations, aarti timings, and photos.",
+      "name": "SkyLink",
+      "summary": "Seat allocation engine for airline reservations.",
+      "stack": "Java / Spring Boot / MySQL / Docker",
+      "live_url": "https://skylink-jild.onrender.com/",
+      "repo_url": "https://github.com/godseritesh/skylink",
       "technical_details": [
-        "Built using Next.js, Firebase, and Leaflet.js (OpenStreetMap).",
-        "Achieved 99.9% uptime and managed 5,000+ concurrent users during peak festival hours.",
-        "Configured Infrastructure as Code (IaC) using AWS CloudFormation templates and deployed frontend on Vercel and backend on Firebase, cutting hosting costs by 100% compared to Google Maps API."
+        "Prevented double-booking across 100+ concurrent requests in load tests using optimistic database locking and idempotent booking APIs.",
+        "Improved seat availability lookups under concurrent reads and writes with composite MySQL indexes and query plan tuning."
       ]
     },
     {
-      "name": "Sky-Link",
-      "type": "GitHub",
-      "repo_url": "https://github.com/godseritesh/SkyLink",
-      "summary": "Java-based Airline Reservation System implementing OOP principles and in-memory data structures for efficient flight search, seat allocation, and bookings.",
+      "name": "NSS VIIT Community Platform",
+      "summary": "Event registration and volunteer attendance tools for student coordinators.",
+      "stack": "Spring Boot / PostgreSQL / JWT / Docker",
+      "live_url": "https://nss-platform.onrender.com/",
+      "repo_url": "https://github.com/godseritesh/nss-platform",
       "technical_details": [
-        "Engineered safe seat booking using synchronized access and concurrent queues, eliminating race conditions and preventing double bookings across 100+ parallel transactions.",
-        "Optimized data lookups through HashMap caching, achieving O(1) retrieval time and reducing average booking latency by 80% compared to naive list traversal."
+        "Supported 3,500+ students and increased blood donation participation by 25% with a containerized Spring Boot backend and JWT authentication.",
+        "Designed normalized PostgreSQL schemas and REST APIs for event registration and attendance."
       ]
+    },
+    {
+      "name": "Map My Ganapati",
+      "type": "Live",
+      "live_url": "https://mapmyganpati.vercel.app/",
+      "summary": "Festival navigation for finding Ganpati pandals, aarti timings, and photos.",
+      "technical_details": [
+        "Built with Next.js, Firebase, and Leaflet using OpenStreetMap."
+      ],
+      "stack": "Next.js / Firebase / Leaflet"
     }
   ],
   "technical_skills": {
-    "languages": ["Java", "Python", "SQL", "Shell Scripting", "Node.JS", "Next.JS", "Express.JS", "Pyspark"],
-    "tools": ["Git", "REST API", "Flask", "Docker", "Jenkins", "Grafana", "Machine Learning", "DataBricks", "Kafka"],
-    "databases": ["MongoDB", "MySQL", "PostgreSQL", "Oracle", "NoSQL"],
-    "cloud": ["AWS", "Azure", "Vercel", "Firebase"],
-    "concepts": ["Data Structures", "OOP", "Multithreading", "Concurrency", "CI/CD", "ETL", "IaC"]
+    "Languages": [
+      "Java",
+      "Kotlin",
+      "Python",
+      "SQL",
+      "Shell scripting"
+    ],
+    "Backend and distributed systems": [
+      "Spring Boot",
+      "REST APIs",
+      "gRPC",
+      "Kafka",
+      "Elasticsearch",
+      "Redis",
+      "PostgreSQL",
+      "MySQL",
+      "jOOQ",
+      "Outbox pattern"
+    ],
+    "AI engineering": [
+      "Agentic workflows",
+      "LLM orchestration",
+      "RAG",
+      "Structured outputs and guardrails",
+      "Context and memory management",
+      "Prompt caching",
+      "LLM evaluations"
+    ],
+    "Cloud and operations": [
+      "AWS (KMS, SDK v2)",
+      "Kubernetes",
+      "Docker",
+      "Terraform",
+      "GitHub Actions",
+      "Prometheus",
+      "Grafana"
+    ]
   },
   "certifications": [
-    "IR4.0 Foundation by Microsoft & SAP",
-    "Micro1 Backend Development",
-    "Oracle SQL Databases",
-    "AWS Cloud Practitioner Essentials"
+    "Micro1 Backend Development"
   ],
   "extracurriculars": [
-    "Vice President, NSS VIIT (2023–24): Built and deployed a web app in 48 hrs using open-source tech for event polling and awareness, engaging 3500+ users and increasing blood donation count by 25%.",
-    "Published Research Paper at IEEE Conference, NIT Rourkela on Next Word Prediction System using NLP",
-    "Qualified for Google Hash Code 2022",
-    "Conference Out, TES-46 — SSB: Among the top 10 out of 400 cadets"
+    "Co-authored Next Word Prediction using NLP (LSTM), published at IEEE ICSPCRE 2024 at NIT Rourkela.",
+    "Ranked in the top 10 of 400 cadets at the Indian Army TES-46 Services Selection Board."
   ],
   "links": {
-    "linkedin": "https://www.linkedin.com/in/godse-ritesh/",
+    "linkedin": "https://www.linkedin.com/in/godse-ritesh",
     "github": "https://github.com/godseritesh",
     "geeksforgeeks": "https://www.geeksforgeeks.org/user/riteshgodse/",
     "leetcode": "https://leetcode.com/u/riteshgodse/",
-    "resume_drive": "https://drive.google.com/file/d/1seu070uqZP-j3XdBySVrIkvALw2f6PGc/view?usp=sharing",
     "other_drive_1": "https://drive.google.com/file/d/1EKXE8i0WMtQg9qkuS51K-T9nn1s6fshK/view?usp=sharing",
     "mapmyganpati": "https://mapmyganpati.vercel.app/",
-    "skylink_repo": "https://github.com/godseritesh/SkyLink"
+    "skylink_repo": "https://github.com/godseritesh/SkyLink",
+    "paper": "https://ieeexplore.ieee.org/document/10675259"
   }
 }
