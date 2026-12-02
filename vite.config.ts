@@ -8,10 +8,12 @@ export default defineConfig({
   // the base should be root '/'.
   base: '/',
   server: {
+    host: '127.0.0.1',
     port: 3000,
     open: true,
   },
   preview: {
+    host: '127.0.0.1',
     port: 4173,
   },
   build: {
