@@ -24,7 +24,7 @@ A production-quality, fully responsive portfolio website built with React, Vite,
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ and npm
+- Node.js 22.19+ and npm
 
 ### Local Development
 
