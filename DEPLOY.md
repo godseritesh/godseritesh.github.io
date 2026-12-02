@@ -29,12 +29,10 @@ Troubleshooting
   - Confirm the workflow completed the `actions/deploy-pages` step successfully.
   - Confirm repository Settings → Pages permissions allow publishing (usually handled by the workflow).
 
-Manual alternative (not recommended)
-- If you prefer to use the Pages UI to "Deploy from a branch" → `main` → `/dist`, you must commit the built `dist/` folder to the branch (force-add since `dist/` is in `.gitignore`). This is discouraged because build artifacts should not be stored in Git history.
-
 Notes
-- The workflow already sets `permissions.pages: write` and `id-token: write` required for the deployment action.
-- The PR comment that appears after a successful deploy now uses the repository name dynamically as the preview URL.
+- GitHub Actions builds a fresh `dist/` artifact and requires a passing security scan before publishing.
+- The push-only deployment job has Pages and OIDC write permissions. Pull-request builds use read-only permissions.
+- Pull-request scan results are available in the CI logs. Push runs also upload SARIF to GitHub Security.
 
 Image & 3D guidance
 - Convert large raster images to WebP or AVIF to reduce bytes on the wire; keep a small PNG fallback if needed.
@@ -45,9 +43,9 @@ Image & 3D guidance
   3. Compress 3D models with Draco and serve via CDN.
 
 Tools & commands
-- Run a Lighthouse audit locally (Chrome required):
+- Run a Lighthouse audit locally (Node.js 22.19 or later and Chrome required):
 ```powershell
-npx -y lighthouse https://godseritesh.github.io/ --output html --output-path ./reports/lighthouse.html --chrome-flags="--no-sandbox --headless"
+npm run lighthouse
 ```
 
 - Run Lighthouse against a local preview (build + preview in background):
@@ -55,7 +53,7 @@ npx -y lighthouse https://godseritesh.github.io/ --output html --output-path ./r
 npm run build
 npm run preview -- --port 5173
 # then, in another shell:
-npx -y lighthouse http://127.0.0.1:5173 --output html --output-path ./reports/lighthouse-local.html --chrome-flags="--no-sandbox --headless"
+npm run lighthouse:cli -- http://127.0.0.1:5173 --output html --output-path ./reports/lighthouse-local.html --chrome-flags="--headless"
 ```
 
 CI
